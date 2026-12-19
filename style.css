@@ -1,0 +1,740 @@
+
+/* 1. CÀI ĐẶT CHUNG */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #263746;
+    background-color: #f7fbfd;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+/* 2. THANH MENU */
+header {
+    background-color: white;
+    box-shadow: 0 2px 10px #cccccc;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    color: #0879b9;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #064b78;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f2a900;
+}
+
+/* 3. BANNER */
+.banner {
+    height: 500px;
+    background:
+        linear-gradient(rgba(0,0,0,0.4),
+        rgba(0,0,0,0.4)),
+        url("../images/banner.png");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.banner h1 {
+    font-size: 55px;
+}
+
+.banner p {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+/* 4. NỘI DUNG */
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    color: #0879b9;
+    margin-bottom: 35px;
+}
+
+/* 5. BỐ CỤC CÁC THẺ */
+.destination-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #dddddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+/* 6. NÚT BẤM */
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #0879b9;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #064b78;
+}
+
+/* 7. CHÂN TRANG */
+footer {
+    background: #064b78;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+/* 8. FORM LIÊN HỆ */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+textarea {
+    height: 130px;
+}
+
+/* 9. RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .destination-list {
+        grid-template-columns: 1fr;
+    }
+
+    .banner h1 {
+        font-size: 35px;
+    }
+}
+
+/* ===== THANH MENU CHÍNH ===== */
+
+.site-header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* Thanh thông báo trên cùng */
+
+.topbar {
+    background: #10513f;
+    color: white;
+    font-size: 45px;
+    padding: 7px 0;
+}
+
+.topbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Thanh điều hướng */
+
+.nav-wrap {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #10513f;
+}
+
+.brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+.brand strong {
+    font-size: 17px;
+    display: block;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #777;
+}
+
+/* Các mục menu */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+
+.nav-links a {
+    display: block;
+    padding: 10px 16px;
+    color: #333;
+    text-decoration: none;
+    font-size: 25px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+/* Khi di chuột */
+
+.nav-links a:hover {
+    background: #10513f;
+    color: white;
+}
+
+/* Trang đang được chọn */
+
+.nav-links a.active {
+    background: #10513f;
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* ===== TRANG GIỚI THIỆU ===== */
+
+.about-intro {
+    max-width: 900px;
+    margin: 30px auto 60px;
+}
+
+.about-intro img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.about-intro .card-content {
+    padding: 15px 0;
+    line-height: 1.8;
+}
+
+
+/* ===== TRANG LIÊN HỆ ===== */
+
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    margin-top: 35px;
+    margin-bottom: 60px;
+}
+
+.contact-info,
+.contact-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.contact-info h2,
+.contact-form h2 {
+    color: #10513f;
+    margin-bottom: 25px;
+}
+
+.contact-item {
+    margin-bottom: 22px;
+}
+
+.contact-item h3 {
+    color: #10513f;
+    margin-bottom: 7px;
+}
+
+.contact-item p {
+    line-height: 1.7;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    margin: 12px 0 7px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #10513f;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.contact-form .btn:hover {
+    background: #10513f;
+    color: white;
+}
+
+
+/* ===== ĐIỆN THOẠI ===== */
+
+@media (max-width: 768px) {
+
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-intro {
+        margin: 20px auto 35px;
+    }
+
+}
+
+/* =================================
+   NÂNG CẤP KÍCH THƯỚC WEBSITE
+================================= */
+
+/* Kích thước chữ toàn trang */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 25px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Mở rộng nội dung */
+.container {
+    width: 92%;
+    max-width: 1300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Tiêu đề các khu vực */
+.section-title {
+    font-size: 30px;
+    margin-top: 45px;
+    margin-bottom: 30px;
+}
+
+/* Tăng kích thước chữ nội dung */
+p {
+    font-size: 25px;
+}
+
+/* Tăng kích thước các khung ảnh */
+.destination-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card h3 {
+    font-size: 20px;
+}
+
+/* Tăng kích thước logo */
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Tăng kích thước thanh menu */
+.nav-wrap {
+    min-height: 85px;
+}
+
+.nav-links a {
+    font-size: 15px;
+    padding: 12px 16px;
+}
+
+
+/* =================================
+   BANNER DÙNG CHUNG 4 TRANG
+================================= */
+
+.banner {
+    width: 100%;
+    min-height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Lớp phủ tối giúp chữ dễ đọc */
+.banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.38);
+}
+
+/* Nội dung trên banner */
+.banner > div {
+    position: relative;
+    z-index: 1;
+    color: white;
+    padding: 30px;
+}
+
+.banner h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    font-size: 19px;
+    color: white;
+}
+
+.banner .btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin-top: 15px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+
+/* =================================
+   RESPONSIVE - ĐIỆN THOẠI
+================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .destination-list {
+        grid-template-columns: 1fr;
+    }
+
+    .banner {
+        min-height: 300px;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .banner p {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .nav-wrap {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* Banner từng trang */
+
+body:has(a[href="index.html"].active) .banner {
+    background-image: url("../images/banner.png");
+}
+
+body:has(a[href="about.html"].active) .banner {
+    background-image: url("../images/banner1.jpg");
+}
+
+body:has(a[href="products.html"].active) .banner {
+    background-image: url("../images/banner2.jpg");
+}
+
+body:has(a[href="contact.html"].active) .banner {
+    background-image: url("../images/banner3.jpg");
+}
+ 
+/* =====================================
+   ĐIỀU CHỈNH KÍCH THƯỚC CHỮ WEBSITE
+===================================== */
+
+/* TÊN WEBSITE */
+.brand strong {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand small {
+    font-size: 13px;
+    letter-spacing: 1.2px;
+}
+
+/* MENU ĐIỀU HƯỚNG */
+.nav-links a {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 13px 18px;
+}
+
+/* THANH THÔNG BÁO */
+.topbar {
+    font-size: 14px;
+}
+
+.topbar-content {
+    font-size: 14px;
+}
+
+/* TIÊU ĐỀ BANNER */
+.banner h1 {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* MÔ TẢ TRONG BANNER */
+.banner p {
+    font-size: 20px;
+}
+
+/* TIÊU ĐỀ CÁC KHU VỰC */
+.section-title {
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-top: 45px;
+    margin-bottom: 35px;
+}
+
+/* TIÊU ĐỀ CÁC THẺ */
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+/* CHỮ MÔ TẢ TRONG THẺ */
+.card p {
+    font-size: 20px;
+}
+
+/* TIÊU ĐỀ TRANG LIÊN HỆ */
+.contact-info h2,
+.contact-form h2 {
+    font-size: 25px;
+}
+
+/* TIÊU ĐỀ CHÂN TRANG */
+.footer-column h3 {
+    font-size: 20px;
+}
+
+/* CHỮ CHÂN TRANG */
+.footer-column p,
+.footer-column a {
+    font-size: 16px;
+}
+
+/* ĐIỆN THOẠI */
+@media (max-width: 768px) {
+
+    .brand strong {
+        font-size: 20px;
+    }
+
+    .nav-links a {
+        font-size: 15px;
+    }
+
+    .banner h1 {
+        font-size: 30px;
+    }
+
+    .banner p {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 23px;
+    }
+
+    .card h3 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =================================
+   PHÓNG TO CHỮ MENU VIỆT NAM ƠI
+================================= */
+
+.nav-links {
+    display: flex !important;
+    align-items: center;
+    gap: 15px !important;
+}
+
+.nav-links a {
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 30px !important;
+    font-weight: 700 !important;
+    color: #263746;
+    padding: 16px 22px !important;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Khi di chuột */
+.nav-links a:hover {
+    background-color: #10513f;
+    color: white;
+}
+
+/* Trang đang được chọn */
+.nav-links a.active {
+    background-color: #10513f;
+    color: white;
+    font-size: 21px !important;
+    font-weight: bold !important;
+}
+
+/* Điều chỉnh trên điện thoại */
+@media (max-width: 768px) {
+    .nav-links a {
+        font-size: 17px !important;
+        padding: 11px 14px !important;
+    }
+}
+
+
+
